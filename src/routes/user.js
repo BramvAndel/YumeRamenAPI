@@ -3,8 +3,11 @@ const router = express.Router();
 const authenticateToken = require("../middleware/authMiddleware");
 const ensureOwnerOrAdmin = require("../middleware/ownerMiddleware");
 const authorizeRoles = require("../middleware/roleMiddleware");
+const Roles = require("../utils/roles");
 
 const userController = require("../controllers/userController");
+
+router.use(express.json());
 
 /**
  * @swagger
@@ -87,9 +90,8 @@ const userController = require("../controllers/userController");
  */
 router.get(
   "/",
-  express.json(),
   authenticateToken,
-  authorizeRoles("admin"),
+  authorizeRoles(Roles.ADMIN),
   userController.getAllUsers
 );
 
@@ -120,7 +122,7 @@ router.get(
  *       500:
  *         description: Internal Server Error
  */
-router.get("/:id", express.json(), authenticateToken, userController.getUserById);
+router.get("/:id", authenticateToken, userController.getUserById);
 
 /**
  * @swagger
@@ -164,7 +166,7 @@ router.get("/:id", express.json(), authenticateToken, userController.getUserById
  *       500:
  *         description: Internal Server Error
  */
-router.post("/", express.json(), userController.createUser);
+router.post("/", userController.createUser);
 
 /**
  * @swagger
@@ -192,7 +194,6 @@ router.post("/", express.json(), userController.createUser);
  */
 router.delete(
   "/:id",
-  express.json(),
   authenticateToken,
   ensureOwnerOrAdmin,
   userController.deleteUser
@@ -243,11 +244,9 @@ router.delete(
  */
 router.put(
   "/:id",
-  express.json(),
   authenticateToken,
   ensureOwnerOrAdmin,
   userController.updateUser
 );
 
 module.exports = router;
-

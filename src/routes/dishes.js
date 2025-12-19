@@ -4,6 +4,7 @@ const dishesController = require("../controllers/dishesController");
 const upload = require("../middleware/upload");
 const authenticateToken = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/roleMiddleware");
+const Roles = require("../utils/roles");
 
 /**
  * @swagger
@@ -138,9 +139,9 @@ router.get("/:id", express.json(), dishesController.getDishById);
  */
 router.post(
   "/",
-  upload.single("image"),
   authenticateToken,
-  authorizeRoles("admin"),
+  authorizeRoles(Roles.ADMIN),
+  upload.single("image"),
   dishesController.createDish
 );
 
@@ -188,7 +189,7 @@ router.post(
 router.put(
   "/:id",
   authenticateToken,
-  authorizeRoles("admin"),
+  authorizeRoles(Roles.ADMIN),
   upload.single("image"),
   dishesController.updateDish
 );
@@ -219,9 +220,9 @@ router.put(
  */
 router.delete(
   "/:id",
-  authenticateToken,
-  authorizeRoles("admin"), 
   express.json(),
+  authenticateToken,
+  authorizeRoles(Roles.ADMIN),
   dishesController.deleteDish
 );
 

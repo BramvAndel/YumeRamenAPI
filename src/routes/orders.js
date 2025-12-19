@@ -3,6 +3,9 @@ const router = express.Router();
 const authenticateToken = require("../middleware/authMiddleware");
 const ordersController = require("../controllers/ordersController");
 const authorizeRoles = require("../middleware/roleMiddleware");
+const Roles = require("../utils/roles");
+
+router.use(express.json(), authenticateToken);
 
 /**
  * @swagger
@@ -95,12 +98,7 @@ const authorizeRoles = require("../middleware/roleMiddleware");
  *       500:
  *         description: Internal Server Error
  */
-router.get(
-  "/",
-  express.json(),
-  authenticateToken,
-  ordersController.getAllOrders
-);
+router.get("/", ordersController.getAllOrders);
 
 /**
  * @swagger
@@ -129,12 +127,7 @@ router.get(
  *       500:
  *         description: Internal Server Error
  */
-router.get(
-  "/:id",
-  express.json(),
-  authenticateToken,
-  ordersController.getOrderById
-);
+router.get("/:id", ordersController.getOrderById);
 
 /**
  * @swagger
@@ -187,12 +180,7 @@ router.get(
  *       500:
  *         description: Internal Server Error
  */
-router.post(
-  "/",
-  express.json(),
-  authenticateToken,
-  ordersController.createOrder
-);
+router.post("/", ordersController.createOrder);
 
 /**
  * @swagger
@@ -231,8 +219,6 @@ router.post(
  */
 router.put(
   "/:id",
-  express.json(),
-  authenticateToken,
   /*TODO: check if the user is the owner or an admin,*/
   ordersController.updateOrder
 );
@@ -262,9 +248,7 @@ router.put(
  */
 router.delete(
   "/:id",
-  express.json(),
-  authenticateToken,
-  authorizeRoles("admin"),
+  authorizeRoles(Roles.ADMIN),
   ordersController.deleteOrder
 );
 
