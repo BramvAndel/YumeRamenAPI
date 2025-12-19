@@ -1,5 +1,6 @@
 const logger = require("../utils/logger");
 const userService = require("../services/userService");
+const ordersService = require("../services/ordersService");
 
 /**
  * Retrieves all users from the database
@@ -75,7 +76,8 @@ const getUserById = async (req, res, next) => {
 const createUser = async (req, res, next) => {
   try {
     logger.log("Create user endpoint called");
-    const { username, last_name, password, email, address, phone_number } = req.body;
+    const { username, last_name, password, email, address, phone_number } =
+      req.body;
 
     const userId = await userService.createUser({
       username,
@@ -88,7 +90,11 @@ const createUser = async (req, res, next) => {
 
     res.status(201).json({ message: "User created", userId });
   } catch (error) {
-    if (error.message.includes("required") || error.message.includes("Invalid") || error.message.includes("exists")) {
+    if (
+      error.message.includes("required") ||
+      error.message.includes("Invalid") ||
+      error.message.includes("exists")
+    ) {
       return res.status(400).json({ error: error.message });
     }
     next(error);
@@ -116,7 +122,10 @@ const deleteUser = async (req, res, next) => {
     await userService.deleteUser(id);
     res.json({ message: "User deleted successfully" });
   } catch (error) {
-    if (error.message.includes("Cannot delete") || error.message === "User not found") {
+    if (
+      error.message.includes("Cannot delete") ||
+      error.message === "User not found"
+    ) {
       const statusCode = error.message === "User not found" ? 404 : 400;
       return res.status(statusCode).json({ error: error.message });
     }
@@ -155,7 +164,15 @@ const updateUser = async (req, res, next) => {
     const id = req.params.id;
     logger.log(`Update user endpoint called for ID: ${id}`);
 
-    const { username, last_name, password, email, address, phone_number, role } = req.body;
+    const {
+      username,
+      last_name,
+      password,
+      email,
+      address,
+      phone_number,
+      role,
+    } = req.body;
 
     await userService.updateUser(
       id,
@@ -180,10 +197,26 @@ const updateUser = async (req, res, next) => {
   }
 };
 
+const getAllUserOrders = async (req, res, next) => {
+  try {
+    const userId = req.user.userId;
+
+    let orders;
+
+    orders = await ordersService.getAllOrders(userId);
+
+    logger.log("Get all orders for a user endpoint called");
+    res.json(orders);
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getAllUsers,
   getUserById,
   createUser,
   deleteUser,
   updateUser,
+  getAllUserOrders,
 };

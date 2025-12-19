@@ -15,12 +15,11 @@ const { emitOrderStatusUpdate, emitNewOrder } = require("../websocket");
  */
 const getAllOrders = async (req, res, next) => {
   try {
-
     const isAdmin = req.user.role === "admin";
     const userId = req.user.userId;
 
     let orders;
-    
+
     if (!isAdmin) {
       orders = await ordersService.getAllOrders(userId);
     } else {
@@ -56,9 +55,10 @@ const getOrderById = async (req, res, next) => {
     const userRole = req.user.role;
 
     // Admins can access any order, users can only access their own orders
-    const order = userRole === "admin"
-      ? await ordersService.getOrderByIdAdmin(id)
-      : await ordersService.getOrderById(id, userId);
+    const order =
+      userRole === "admin"
+        ? await ordersService.getOrderByIdAdmin(id)
+        : await ordersService.getOrderById(id, userId);
 
     if (!order) {
       return res.status(404).json({ error: "Order not found" });
@@ -155,9 +155,15 @@ const updateOrder = async (req, res, next) => {
     const id = req.params.id;
     const { Status, Paid } = req.body;
 
+    const userRole = req.user.role;
+
     logger.log(`Update order endpoint called for ID: ${id}`);
 
-    await ordersService.updateOrder(id, { Status, Paid });
+    // Admins can access any order, users can only access their own orders
+    const order =
+      userRole === "admin"
+        ? await ordersService.updateOrder(id, { Status, Paid })
+        : await ordersService.updateOrderUser(id, { Status, Paid }, req.user);
 
     // Emit real-time event for order status update
     if (Status) {

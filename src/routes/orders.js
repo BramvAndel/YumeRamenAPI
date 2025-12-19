@@ -86,6 +86,7 @@ router.use(express.json(), authenticateToken);
  *     tags: [Orders]
  *     security:
  *       - cookieAuth: []
+ *     description: Requires Admin privileges
  *     responses:
  *       200:
  *         description: The list of the orders
@@ -98,7 +99,7 @@ router.use(express.json(), authenticateToken);
  *       500:
  *         description: Internal Server Error
  */
-router.get("/", ordersController.getAllOrders);
+router.get("/", authorizeRoles(Roles.ADMIN), ordersController.getAllOrders);
 
 /**
  * @swagger
@@ -241,10 +242,31 @@ router.put(
  *     responses:
  *       200:
  *         description: The order was deleted
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
  *       404:
  *         description: The order was not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
  *       500:
  *         description: Internal Server Error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
  */
 router.delete(
   "/:id",

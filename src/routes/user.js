@@ -249,4 +249,40 @@ router.put(
   userController.updateUser
 );
 
+/**
+ * @swagger
+ * /users/{id}/orders:
+ *   get:
+ *     summary: Get all orders for a specific user
+ *     tags: [Users]
+ *     security:
+ *       - cookieAuth: []
+ *     description: Requires Owner or Admin privileges
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: The user id
+ *     responses:
+ *       200:
+ *         description: The list of orders for the user
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Order'
+ *       500:
+ *         description: Internal Server Error
+ */
+
+router.get(
+  "/:id",
+  authenticateToken,
+  ensureOwnerOrAdmin,
+  userController.getAllUserOrders
+);
+
 module.exports = router;

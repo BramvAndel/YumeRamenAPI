@@ -51,6 +51,11 @@ const getAllOrders = async (userId) => {
   }
 };
 
+/**
+ * Retrieves all orders for admin with their associated items
+ * @async
+ * @returns {Promise<Array>} Array of order objects with nested items
+ */
 const getAllOrdersAdmin = async () => {
   const connection = await getConnection();
   try {
@@ -90,7 +95,6 @@ const getAllOrdersAdmin = async () => {
   }
 };
 
-
 /**
  * Retrieves a single order by ID with its items
  * @async
@@ -126,6 +130,12 @@ const getOrderById = async (orderId, userId) => {
   }
 };
 
+/**
+ * Retrieves a single order by ID with its items (admin version)
+ * @async
+ * @param {number} orderId - Order ID
+ * @returns {Promise<Object|null>} Order object with items or null if not found
+ */
 const getOrderByIdAdmin = async (orderId) => {
   const connection = await getConnection();
   try {
@@ -153,7 +163,6 @@ const getOrderByIdAdmin = async (orderId) => {
     await connection.release();
   }
 };
-
 
 /**
  * Creates a new order for a user
@@ -316,6 +325,26 @@ const updateOrder = async (orderId, updateData) => {
   } finally {
     await connection.release();
   }
+};
+
+/**
+ * Updates an order for a specific user, ensuring ownership
+ * @async
+ * @param {number} orderId - Order ID
+ * @param {Object} updateData - Fields to update
+ * @param {Object} user - User object
+ * @param {number} user.userId - User ID
+ * @returns {Promise<boolean>} True if updated successfully
+ * @throws {Error} If order does not belong to user
+ */
+
+const updateOrderUser = async (orderId, updateData, user) => {
+  // make a db calll to see if the order belongs to the user
+  const order = await getOrderById(orderId, user.userId);
+  if (!order) {
+    throw new Error("Access denied: Order does not belong to user");
+  }
+  return await updateOrder(orderId, updateData);
 };
 
 /**
