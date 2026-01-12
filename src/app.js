@@ -36,6 +36,7 @@ const allowedOrigins = [
   "http://127.0.0.1:5501",
   "http://localhost:3000",
   "http://127.0.0.1:3000",
+  "http://10.90.30.89:5173",
   process.env.FRONTEND_URL || "http://localhost:3000",
 ];
 
