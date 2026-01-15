@@ -12,6 +12,9 @@ function initWebSocket(server) {
         "http://127.0.0.1:5501",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        "https://yume.jesse-bram.sd-lab.nl",
+        "https://yume-dash.jesse-bram.sd-lab.nl",
+
       ],
       credentials: true,
     },
