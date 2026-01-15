@@ -43,7 +43,7 @@ try {
     rateLimit: {
       windowAmount: 1000,
       windowMs: 15 * 60 * 1000, // 15 min
-      authAmount: 3,
+      authAmount: 5,
       authTime: 15 * 60 * 1000, // min
     },
     maxFileSizeMB: process.env.MAX_MB_FILE_SIZE,

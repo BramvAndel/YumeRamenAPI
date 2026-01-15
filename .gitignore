@@ -4,3 +4,4 @@ uploads/*
 !uploads/.gitkeep
 package-lock.json
 scripts/
+*.DS_Store

@@ -7,14 +7,14 @@ function initWebSocket(server) {
     cors: {
       origin: [
         "http://localhost:5500",
-        "http://127.0.0.1:5500",
-        "http://localhost:5501",
-        "http://127.0.0.1:5501",
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "https://yume.jesse-bram.sd-lab.nl",
-        "https://yume-dash.jesse-bram.sd-lab.nl",
-
+        // "http://127.0.0.1:5500",
+        // "http://localhost:5501",
+        // "http://127.0.0.1:5501",
+        // "http://localhost:3000",
+        // "http://127.0.0.1:3000",
+        // "http://10.90.30.89:5500",
+        "https://yume-dash.bram-jesse.sd-lab.nl",
+        process.env.FRONTEND_URL || "http://localhost:3000",
       ],
       credentials: true,
     },
